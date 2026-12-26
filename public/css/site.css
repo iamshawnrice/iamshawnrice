@@ -8,7 +8,7 @@
 :root {
   --cream: #efe7cf;
   --ink: #1c1c1a;
-  --red: #ae1f28;
+  --red: #e0a0a4;
   --red-dark: #7c131b;
   --light: #f6f0de;
 
@@ -40,6 +40,7 @@ html {
 body {
   margin: 0;
   background: var(--cream);
+  colr: var(--ink);
   color: var(--ink);
   font-family: Jost, Futura, "Century Gothic", sans-serif;
   font-size: 1.1875rem;
