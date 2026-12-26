@@ -1,0 +1,538 @@
+@font-face {
+  font-family: "Jost";
+  src: url("../fonts/jost-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --cream: #efe7cf;
+  --ink: #1c1c1a;
+  --red: #ae1f28;
+  --red-dark: #7c131b;
+  --light: #f6f0de;
+
+  --page: 85rem;
+  --gutter: clamp(1.25rem, 8px + 4.1vw, 4rem);
+  --section: clamp(3.75rem, 2.85rem + 3.7vw, 6rem);
+  --rule: 2px solid var(--ink);
+  --rule-heavy: 6px solid var(--ink);
+
+  --text-lead: 1.375rem;
+  --text-large: 1.3125rem;
+  --heading: clamp(2.125rem, 1.27rem + 3.5vw, 4.25rem);
+  --subheading: 2.0625rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "Jost", "Futura", "Century Gothic", sans-serif;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+dl,
+dd,
+blockquote {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+h2,
+.page-title {
+  font-size: var(--heading);
+  font-weight: 500;
+  line-height: 1.02;
+}
+
+h3 {
+  font-size: var(--subheading);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+/* The small connecting words on a sign: "Rules of work" */
+h2 small,
+.page-title small {
+  font-size: 0.56em;
+}
+
+h3 small {
+  font-size: 0.66em;
+  white-space: nowrap;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--red);
+}
+
+a:hover {
+  color: var(--red-dark);
+}
+
+:focus-visible {
+  outline: 3px solid currentcolor;
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  z-index: 1;
+  padding: 0.75rem 1.25rem;
+  background: var(--ink);
+  color: var(--light);
+  transform: translateY(-110%);
+}
+
+.skip:focus {
+  color: var(--light);
+  transform: none;
+}
+
+.section {
+  position: relative;
+  overflow: hidden;
+}
+
+.section + .section:not(.quote, .contact, .work) {
+  border-top: var(--rule-heavy);
+}
+
+.inner {
+  position: relative;
+  max-width: var(--page);
+  margin-inline: auto;
+  padding: var(--section) var(--gutter);
+}
+
+.lead {
+  max-width: 42.5rem;
+  margin-top: 1.125rem;
+  font-size: var(--text-lead);
+  line-height: 1.45;
+}
+
+/* Header and hero */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  max-width: var(--page);
+  margin-inline: auto;
+  padding: 1.25rem var(--gutter) 0;
+}
+
+.site-header a {
+  display: inline-block;
+  padding-block: 0.5rem;
+  color: var(--ink);
+}
+
+.site-name {
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.site-nav {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.hero .inner {
+  padding-block: 2.25rem 3rem;
+  text-align: center;
+}
+
+.hero-intro {
+  max-width: 56.25rem;
+  margin-inline: auto;
+  font-size: clamp(1.5rem, 1.1rem + 1.65vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.23;
+  text-wrap: balance;
+}
+
+.sign {
+  position: relative;
+  max-width: 70rem;
+  margin: 2.25rem -0.75rem 0;
+}
+
+.bolts {
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke: var(--red);
+  stroke-miterlimit: 10;
+  stroke-width: 19;
+}
+
+.bolts .tips {
+  fill: var(--red);
+  stroke: none;
+}
+
+.bolts .wide {
+  display: none;
+}
+
+.portrait {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 28.4%;
+  height: auto;
+  aspect-ratio: 1;
+  border: 4px solid var(--red);
+  border-radius: 50%;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+}
+
+.hero h1 {
+  margin-top: 2.5rem;
+  color: var(--red);
+  font-size: 20vw;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  line-height: 0.98;
+}
+
+.hero h1 small {
+  display: block;
+  font-size: 0.5em;
+  line-height: 1.15;
+}
+
+/* Rules of work */
+
+.rules {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.75rem 0;
+  margin-top: 3.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.rules li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  padding: 1.25rem 1.5rem 0 0;
+  border-top: var(--rule-heavy);
+}
+
+.rules h3 {
+  font-size: 2.25rem;
+  line-height: 1.05;
+}
+
+.rules .order {
+  margin-top: auto;
+  color: var(--red);
+  font-size: var(--text-large);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* Quote */
+
+.quote {
+  background: var(--red);
+  color: var(--light);
+}
+
+.quote blockquote {
+  max-width: 72.5rem;
+  margin-inline: auto;
+  font-size: clamp(1.875rem, 1.03rem + 3.5vw, 4rem);
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  line-height: 1.12;
+  text-align: center;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* Selected work and career share a two-column row */
+
+.rows {
+  margin: 3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem 4rem;
+  padding-block: 2rem 2.75rem;
+  border-top: var(--rule);
+}
+
+.row:last-child {
+  padding-bottom: 0;
+}
+
+.row > * {
+  min-width: 0;
+}
+
+.row > :first-child {
+  flex: 1 1 min(100%, 21rem);
+  text-wrap: balance;
+}
+
+.row > :last-child {
+  flex: 1.2 1 min(100%, 23rem);
+}
+
+.result {
+  margin-top: 0.75rem;
+  color: var(--red);
+  font-weight: 600;
+}
+
+.dates {
+  margin-bottom: 0.375rem;
+}
+
+.role {
+  margin-bottom: 0.375rem;
+  font-size: var(--text-large);
+  font-weight: 600;
+}
+
+/* Works well with others */
+
+.trio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.25rem 3rem;
+  margin-top: 3rem;
+}
+
+.trio > * {
+  padding-top: 1.375rem;
+  border-top: var(--rule);
+}
+
+.trio p {
+  max-width: 42.5rem;
+  margin-top: 0.625rem;
+}
+
+/* Expertise and certifications */
+
+.skills .inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem 4rem;
+  font-size: var(--text-large);
+}
+
+.expertise,
+.certifications {
+  min-width: 0;
+}
+
+.expertise {
+  flex: 1.2 1 min(100%, 24rem);
+}
+
+.expertise dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+  line-height: 1.4;
+}
+
+.expertise dt {
+  font-weight: 600;
+}
+
+.expertise dd {
+  margin-top: 0.125rem;
+}
+
+.certifications {
+  flex: 1 1 min(100%, 18rem);
+}
+
+.certifications h3 {
+  margin-block: 1rem 1.25rem;
+}
+
+.certifications ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.certifications a {
+  display: inline-block;
+  padding-block: 0.375rem;
+  color: var(--ink);
+}
+
+.certifications a:hover {
+  color: var(--red);
+}
+
+/* Contact */
+
+.contact {
+  background: var(--ink);
+  color: var(--light);
+}
+
+.contact p {
+  max-width: 41.25rem;
+  margin-block: 1.25rem 2rem;
+  font-size: var(--text-large);
+}
+
+.contact ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 2rem;
+  margin: 0;
+  padding: 0;
+  font-size: var(--text-large);
+  font-weight: 500;
+  list-style: none;
+}
+
+.contact a {
+  display: inline-block;
+  padding-block: 0.625rem;
+  color: var(--light);
+}
+
+.contact .button {
+  padding: 0.75rem 1.5rem;
+  background: var(--red);
+  text-decoration: none;
+}
+
+.contact .button:hover {
+  background: var(--red-dark);
+}
+
+@media (width >= 40rem) {
+  .site-nav {
+    flex: 0 1 auto;
+    gap: 0.25rem 1.875rem;
+    font-size: inherit;
+  }
+
+  .hero .inner {
+    padding-block: clamp(2.5rem, 4vw, 3.25rem) 4rem;
+  }
+
+  .sign {
+    margin: 3.25rem auto 0;
+  }
+
+  .bolts {
+    stroke-width: 16;
+  }
+
+  .bolts .wide {
+    display: inline;
+  }
+
+  .bolts .narrow {
+    display: none;
+  }
+
+  .portrait {
+    width: 25.9%;
+    border-width: 5px;
+  }
+
+  .hero h1 {
+    margin-top: 3rem;
+    font-size: min(8.6vw, 7.375rem);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .hero h1 small {
+    display: inline;
+    line-height: inherit;
+  }
+
+  .rules {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 64rem) {
+  .rules {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .trio {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media print {
+  .site-nav,
+  .skip {
+    display: none;
+  }
+
+  .row,
+  .rules li,
+  .trio > * {
+    break-inside: avoid;
+  }
+}

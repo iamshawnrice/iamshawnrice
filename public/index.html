@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shawn Rice, Staff Engineer</title>
+  <meta name="description" content="Staff engineer with a frontend focus. I lead features from the first decision to production.">
+  <link rel="canonical" href="https://iamshawnrice.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://iamshawnrice.com/">
+  <meta property="og:title" content="Shawn Rice, Staff Engineer">
+  <meta property="og:description" content="Staff engineer with a frontend focus. I lead features from the first decision to production.">
+  <meta property="og:image" content="https://iamshawnrice.com/images/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Clarity before code. Shawn Rice's portrait with red lightning bolts on each side.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#efe7cf">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <a class="site-name" href="#top">Shawn Rice</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#how">How I work</a>
+      <a href="#work">Work</a>
+      <a href="#career">Career</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="section hero">
+      <div class="inner">
+        <p class="hero-intro">I’m a staff engineer with a frontend focus. I lead features from the first decision to production.</p>
+        <div class="sign">
+          <svg class="bolts" viewBox="48 40 1580 450" aria-hidden="true">
+            <g class="wide">
+              <path d="M930 200 L1185 60 L1130 175 L1419 80"/>
+              <path d="M746 200 L491 60 L546 175 L257 80"/>
+              <path d="M960 243 L1235 198 L1135 278 L1574 289"/>
+              <path d="M716 243 L441 198 L541 278 L102 289"/>
+              <path d="M910 282 L1240 335 L1105 378 L1320 461"/>
+              <path d="M766 282 L436 335 L571 378 L356 461"/>
+              <path class="tips" d="M1455 68 L1418 102 L1405 62 Z M221 68 L271 62 L258 102 Z M1612 290 L1565 310 L1567 268 Z M64 290 L109 268 L111 310 Z M1355 475 L1305 478 L1320 439 Z M321 475 L356 439 L371 478 Z"/>
+            </g>
+            <g class="narrow">
+              <path d="M930 200 L1185 60 L1130 175 L1408 84"/>
+              <path d="M746 200 L491 60 L546 175 L268 84"/>
+              <path d="M960 243 L1235 198 L1135 278 L1562 289"/>
+              <path d="M716 243 L441 198 L541 278 L114 289"/>
+              <path d="M910 282 L1240 335 L1105 378 L1308 457"/>
+              <path d="M766 282 L436 335 L571 378 L368 457"/>
+              <path class="tips" d="M1455 68 L1408 112 L1391 60 Z M221 68 L285 60 L268 112 Z M1612 290 L1553 316 L1555 262 Z M64 290 L121 262 L123 316 Z M1355 475 L1291 479 L1311 429 Z M321 475 L365 429 L385 479 Z"/>
+            </g>
+          </svg>
+          <img class="portrait" src="/images/portrait-640.webp" srcset="/images/portrait-320.webp 320w, /images/portrait-640.webp 640w" sizes="(min-width: 75rem) 290px, 27vw" width="640" height="640" alt="Shawn Rice, smiling, wearing headphones">
+        </div>
+        <h1>Clarity <small>before</small> code</h1>
+      </div>
+    </section>
+
+    <section class="section how" id="how">
+      <div class="inner">
+        <h2>Rules <small>of</small> work</h2>
+        <p class="lead">AI agents write the specs and the code. These four rules keep a person in charge of both.</p>
+        <ol class="rules" role="list">
+          <li>
+            <h3>1. Decide</h3>
+            <p>An engineer and an agent draft a decision record (ADR) that says what we’re doing and why.</p>
+            <p class="order">Do not write a spec until a person approves the decision.</p>
+          </li>
+          <li>
+            <h3>2. Specify</h3>
+            <p>The agent writes the spec: what’s changing, what success looks like, and the test plan. Anything too big gets split into pieces that can ship on their own.</p>
+            <p class="order">Do not approve a spec you don’t understand.</p>
+          </li>
+          <li>
+            <h3>3. Build</h3>
+            <p>The agent builds what the approved spec describes.</p>
+            <p class="order">Do not build without an approved spec.</p>
+          </li>
+          <li>
+            <h3>4. Test</h3>
+            <p>Automated tests and a security scan run, and a second agent reviews the code. I check that the tests cover the right things, then try the work in a preview.</p>
+            <p class="order">Do not blame the agent.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section quote">
+      <div class="inner">
+        <blockquote>An engineer who doesn’t understand a spec with their name on it is vibe-coding</blockquote>
+      </div>
+    </section>
+
+    <section class="section work" id="work">
+      <div class="inner">
+        <h2>Selected work</h2>
+        <div class="rows">
+          <article class="row">
+            <h3>Ship <small>without</small> waiting</h3>
+            <div>
+              <p>Several teams shared one Redux app, so big changes sat in long-lived branches and shipped together. In about six months, I ported the frontend to a Next.js monorepo with feature flags, and rebuilt its data fetching so each route loads only what it needs. All by hand, no AI.</p>
+              <p class="result">Releases went from every few months to several times a week.</p>
+            </div>
+          </article>
+          <article class="row">
+            <h3>Next.js <small>hosted on</small> AWS</h3>
+            <div>
+              <p>A client’s app had to be ready for FedRAMP, the US government’s cloud security program, at handoff. I designed the CI pipeline that hosts it on AWS, and owned the OpenTofu for Cognito, password reset email and Aurora PostgreSQL.</p>
+              <p class="result">Still running in their production environment.</p>
+            </div>
+          </article>
+          <article class="row">
+            <h3>LFGForge</h3>
+            <div>
+              <p>My own product, a teammate finder for gamers. It matches players by schedule, playstyle and personality, then connects them on Discord. When a player asked not to show up in certain servers, I gave everyone control over where their profile appears.</p>
+              <p class="result">In open beta. <a href="https://www.lfgforge.app">Visit lfgforge.app</a></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section people" id="people">
+      <div class="inner">
+        <h2>Works <small>well with</small> others</h2>
+        <p class="lead">A lot of good engineering never shows up in a commit.</p>
+        <div class="trio">
+          <div>
+            <h3>Mentoring</h3>
+            <p>I mentored CareerFoundry students for two years and Mark43 engineers for three. When one student’s Node app wouldn’t deploy, I showed them how to find the fault one small change at a time. Later in the course, they were solving problems that way on their own.</p>
+          </div>
+          <div>
+            <h3>Hiring</h3>
+            <p>I ran more than 55 technical screenings at Mark43. I recorded how far each person got, but I cared more about whether they could explain their thinking and take feedback. If they didn’t finish, I asked what they’d do with five more minutes.</p>
+          </div>
+          <div>
+            <h3>Presenting</h3>
+            <p>I studied theater, so I’m at home in front of a room. This year I spoke at a company town hall about building software with AI agents, and hosted another, trivia and ugly sweater contest included.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section career" id="career">
+      <div class="inner">
+        <h2>Career</h2>
+        <ol class="rows" role="list">
+          <li class="row">
+            <div>
+              <p class="dates">2023 to now</p>
+              <h3>Artisan Studios</h3>
+            </div>
+            <div>
+              <p class="role">Staff Engineer</p>
+              <p>I lead Next.js projects from the ground up. Lately that includes Python features, AWS infrastructure and building from specs with AI agents.</p>
+            </div>
+          </li>
+          <li class="row">
+            <div>
+              <p class="dates">2020 to 2023</p>
+              <h3>Mark43</h3>
+            </div>
+            <div>
+              <p class="role">Senior Software Engineer</p>
+              <p>I owned features on an app that runs around the clock, mentored engineers, and ran more than 55 technical screenings.</p>
+            </div>
+          </li>
+          <li class="row">
+            <div>
+              <p class="dates">2020</p>
+              <h3>Mokriya</h3>
+            </div>
+            <div>
+              <p class="role">Senior Frontend Developer</p>
+              <p>I worked on a large documentation project for enterprise APIs, with teammates spread across several time zones. Mokriya is now Nagarro.</p>
+            </div>
+          </li>
+          <li class="row">
+            <div>
+              <p class="dates">2017 to 2020</p>
+              <h3>XAPPmedia</h3>
+            </div>
+            <div>
+              <p class="role">Lead Frontend Engineer</p>
+              <p>I built software for voice assistants, and raised unit test coverage of existing features from 24% to 82%.</p>
+            </div>
+          </li>
+          <li class="row">
+            <div>
+              <p class="dates">2016 to 2017</p>
+              <h3>Blue Acorn</h3>
+            </div>
+            <div>
+              <p class="role">Frontend Engineer</p>
+              <p>I launched three Salesforce Commerce Cloud sites and mentored three developers through certification.</p>
+            </div>
+          </li>
+          <li class="row">
+            <div>
+              <p class="dates">2011 to 2016</p>
+              <h3>How it started</h3>
+            </div>
+            <div>
+              <p class="role">Rental agent, Brooklyn</p>
+              <p>I was a theater artist working in real estate when my boss decided I should build a website. A week later we had a perfectly horrible four-page site. He paid me and asked for another.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section skills" id="skills">
+      <div class="inner">
+        <div class="expertise">
+          <h2>Expertise</h2>
+          <dl>
+            <div>
+              <dt>What I lead with</dt>
+              <dd>Next.js, React, TypeScript, frontend architecture, testing strategy</dd>
+            </div>
+            <div>
+              <dt>What I work in</dt>
+              <dd>AWS, OpenTofu, CI/CD, PostgreSQL, Tailwind CSS, spec-driven development</dd>
+            </div>
+            <div>
+              <dt>What I’ve also built with</dt>
+              <dd>Python and Django with Stripe, Vue, Salesforce Commerce Cloud</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="certifications">
+          <h3>Certifications</h3>
+          <ul role="list">
+            <li><a href="https://www.credly.com/badges/785f7617-3098-4012-855e-4b0f226d8b2f/public_url">AWS Solutions Architect, Associate</a></li>
+            <li><a href="https://www.credly.com/badges/944505bc-a064-45bd-9ab9-e7dcf7685d69/public_url">Vercel, Next.js Foundations</a></li>
+            <li><a href="https://www.credly.com/badges/eca27473-c148-424e-a28c-303c687d5ea8/public_url">Vercel Foundations</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="section contact" id="contact">
+    <div class="inner">
+      <h2>Let’s connect</h2>
+      <p>I’m always interested in expanding my network and hearing about projects to collaborate on. Say hello, and maybe we can make something cool together.</p>
+      <ul role="list">
+        <li><a class="button" href="mailto:iamshawnrice@gmail.com">Email me</a></li>
+        <li><a href="https://linkedin.com/in/iamshawnrice">LinkedIn</a></li>
+        <li><a href="https://github.com/iamshawnrice">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
