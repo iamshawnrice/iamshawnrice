@@ -26,11 +26,22 @@ Then open http://localhost:3000. To test on a phone, connect it to the same netw
 - **Colors, type and spacing:** the custom properties at the top of `public/css/site.css`
 - **Images:** `public/images`. Resize and compress them before you commit, because nothing does it for you.
 
-Run `pnpm validate` to check the HTML. Content changes only need a pull request. [ADR 0001](docs/adrs/0001-rebuild-portfolio-site.md) lists the changes that need a new decision record first.
+Content changes only need a pull request. [ADR 0001](docs/adrs/0001-rebuild-portfolio-site.md) lists the changes that need a new decision record first.
+
+## Check it
+
+```sh
+pnpm exec playwright install
+pnpm check
+```
+
+The first line downloads the test browsers, and you only need it once. `pnpm check` validates the HTML, lints the CSS and JavaScript, and tests the page in Chromium, Firefox and WebKit. The same checks run on every pull request.
+
+The tests check how the page is built and how it behaves, not what it says, so changing the words never means changing a test.
 
 ## Publish it
 
-Merging to `develop` runs a [workflow](.github/workflows/publish.yml) that validates the HTML and publishes the `public` folder to GitHub Pages. If validation fails, the live site stays as it was.
+Merging to `develop` runs a [workflow](.github/workflows/publish.yml) that repeats the checks, then publishes the `public` folder to GitHub Pages. If a check fails, the live site stays as it was.
 
 ## Credits
 
