@@ -2,3 +2,5 @@ node_modules/
 .DS_Store
 .env*
 Claude outputs/
+playwright-report/
+test-results/

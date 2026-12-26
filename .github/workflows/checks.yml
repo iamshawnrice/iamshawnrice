@@ -1,0 +1,39 @@
+name: Checks
+
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - id: install
+        run: pnpm install --frozen-lockfile
+
+      # Each check runs even if an earlier one fails, so one run shows every problem.
+      - name: HTML
+        run: pnpm validate
+      - name: CSS
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm lint:css
+      - name: JavaScript
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm lint:js
+      - name: Install browsers
+        id: browsers
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm exec playwright install --with-deps
+      - name: Browser, link and accessibility tests
+        if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
+        run: pnpm test
