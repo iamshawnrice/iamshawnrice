@@ -349,6 +349,92 @@ a:hover {
   font-weight: 600;
 }
 
+/* Reveals. reveal.js marks entries .unseen, then .revealing. Nothing here changes
+   an entry's size, and print and reduced motion skip it all. */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .unseen,
+  .revealing {
+    position: relative;
+    border-top-color: transparent;
+  }
+
+  .unseen > * {
+    opacity: 0;
+  }
+
+  /* Stands in for the border, which can't be drawn from one end. */
+  .revealing::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    width: 100%;
+    border-top: var(--rule);
+    transform-origin: left;
+    animation: draw 0.5s cubic-bezier(0.3, 0.8, 0.3, 1) backwards;
+  }
+
+  .revealing h3 {
+    animation: wipe 0.45s cubic-bezier(0.3, 0.8, 0.3, 1) 0.15s backwards;
+  }
+
+  .revealing p {
+    animation: drop 0.4s cubic-bezier(0.3, 0.8, 0.3, 1) 0.35s backwards;
+  }
+
+  .revealing .result {
+    animation: snap 0.22s steps(1) 0.75s backwards;
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes wipe {
+  from {
+    clip-path: inset(-0.1em 100% -0.1em 0);
+  }
+
+  to {
+    clip-path: inset(-0.1em 0);
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-1.25rem);
+  }
+}
+
+@keyframes snap {
+  0% {
+    opacity: 0;
+  }
+
+  1% {
+    opacity: 1;
+    transform: translateX(-9px) skewX(1deg);
+  }
+
+  30% {
+    transform: translateX(6px) skewX(-1.5deg);
+  }
+
+  65% {
+    transform: translateX(-3px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* Career deck. deck.js adds .has-deck, and print keeps the plain list. */
 
 .deck-controls,
