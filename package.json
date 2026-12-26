@@ -1,0 +1,14 @@
+{
+  "name": "iamshawnrice",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "start": "http-server public -p 3000 -c-1",
+    "validate": "html-validate \"public/**/*.html\""
+  },
+  "devDependencies": {
+    "html-validate": "^11.30.0",
+    "http-server": "^14.1.1"
+  }
+}
