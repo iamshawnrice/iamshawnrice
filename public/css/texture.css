@@ -1,0 +1,103 @@
+/* The worn enamel. texture.js loads this after the page, then draws with these
+   custom properties: three colors from light wear to heavy, the color of the
+   glitch lines, the size of a cell in pixels, and how far wear spreads in from
+   the edges. */
+
+:root,
+.has-deck .row:nth-child(3n) {
+  --worn-1: #e8dfc4;
+  --worn-2: #ddd2b0;
+  --worn-3: #c9bb94;
+  --glitch: #e0b9a3;
+}
+
+:root {
+  --cell: 4;
+  --wear: 1;
+}
+
+.quote,
+.contact .button,
+.has-deck .row:nth-child(3n + 1) {
+  --worn-1: #a11b24;
+  --worn-2: #8f1820;
+  --worn-3: #efe7cf;
+  --glitch: #be3a42;
+}
+
+.contact,
+.has-deck .row:nth-child(3n + 2) {
+  --worn-1: #272724;
+  --worn-2: #33332e;
+  --worn-3: #4a4a43;
+  --glitch: #5a2a2b;
+}
+
+/* Behind the content of its area, which has to be a stacking context. */
+.texture {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.section {
+  isolation: isolate;
+}
+
+/* The hero's texture starts at the top of the page, behind the header. */
+.hero {
+  isolation: auto;
+  overflow: visible;
+}
+
+.hero > .texture {
+  top: calc(-1 * var(--above, 0px));
+  height: calc(100% + var(--above, 0px));
+}
+
+.contact .button {
+  --worn-3: #1c1c1a;
+  --cell: 3;
+  --wear: 0.3;
+
+  position: relative;
+  isolation: isolate;
+}
+
+@media (width >= 40rem) {
+  :root {
+    --cell: 5;
+  }
+}
+
+@media screen {
+  .has-deck .row {
+    --cell: 4;
+    --wear: 0.6;
+  }
+
+  .has-deck .texture {
+    border-radius: 9px;
+  }
+
+  /* The card's rivets again, on top of its texture. */
+  .has-deck .row::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background-image: inherit;
+    pointer-events: none;
+  }
+}
+
+@media print {
+  .texture {
+    display: none;
+  }
+}

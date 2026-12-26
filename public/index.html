@@ -21,6 +21,10 @@
   <link rel="stylesheet" href="/css/site.css">
   <script type="module" src="/js/deck.js"></script>
   <script type="module" src="/js/reveal.js"></script>
+  <script type="module">
+    // Decoration only, so it doesn't compete with the page for the connection.
+    addEventListener("load", () => import("/js/texture.js"), { once: true });
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
