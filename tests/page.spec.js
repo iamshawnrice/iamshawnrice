@@ -58,10 +58,10 @@ test("shows all of its text with JavaScript off", async ({ browser }) => {
   await context.close();
 });
 
-test("reaches every link with the keyboard", async ({ page, browserName }) => {
+test("reaches every link and button with the keyboard", async ({ page, browserName }) => {
   test.skip(browserName === "webkit", "Safari skips links on Tab unless the visitor turns it on");
   await page.goto("/");
-  const total = await page.locator("a[href]").count();
+  const total = await page.locator("a[href], button").count();
 
   const reached = new Set();
   for (let step = 0; step < total; step += 1) {
@@ -70,7 +70,7 @@ test("reaches every link with the keyboard", async ({ page, browserName }) => {
       const element = document.activeElement;
       const box = element.getBoundingClientRect();
       return {
-        index: [...document.querySelectorAll("a[href]")].indexOf(element),
+        index: [...document.querySelectorAll("a[href], button")].indexOf(element),
         outlined: getComputedStyle(element).outlineStyle !== "none",
         onScreen: box.bottom > 0 && box.top < window.innerHeight,
       };

@@ -349,6 +349,271 @@ a:hover {
   font-weight: 600;
 }
 
+/* Career deck. deck.js adds .has-deck, and print keeps the plain list. */
+
+.deck-controls,
+.deck-index {
+  display: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media screen {
+  .has-deck {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .has-deck .rows {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 45rem;
+    margin: 0 0.75rem 2rem 0;
+    isolation: isolate;
+  }
+
+  .has-deck .row {
+    --rivet: #5e1016;
+    --dot: 0.4375rem, transparent 0.4375rem;
+
+    position: relative;
+    grid-area: 1 / 1;
+    flex-flow: column nowrap;
+    gap: 0.625rem;
+    min-height: 20rem;
+    padding: 2.5rem 1.875rem 2.25rem;
+    border: 3px solid var(--red);
+    border-radius: 12px;
+    background:
+      radial-gradient(circle at 1.25rem 1.25rem, var(--rivet) var(--dot)),
+      radial-gradient(circle at calc(100% - 1.25rem) 1.25rem, var(--rivet) var(--dot)),
+      radial-gradient(circle at 1.25rem calc(100% - 1.25rem), var(--rivet) var(--dot)),
+      radial-gradient(circle at calc(100% - 1.25rem) calc(100% - 1.25rem), var(--rivet) var(--dot)),
+      var(--red);
+    color: var(--light);
+    font-size: var(--text-large);
+    line-height: 1.45;
+    cursor: grab;
+    touch-action: pan-y;
+    transition:
+      translate 0.38s cubic-bezier(0.3, 0.8, 0.3, 1),
+      rotate 0.38s cubic-bezier(0.3, 0.8, 0.3, 1);
+    user-select: none;
+  }
+
+  .has-deck .row:nth-child(3n + 2) {
+    --rivet: #57574f;
+
+    border-color: var(--ink);
+    background-color: var(--ink);
+  }
+
+  .has-deck .row:nth-child(3n) {
+    --rivet: var(--ink);
+
+    border-color: var(--ink);
+    background-color: #f5eed9;
+    color: var(--ink);
+  }
+
+  .has-deck .row > * {
+    flex: none;
+  }
+
+  .has-deck .row > :last-child {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .has-deck .row > :last-child > :last-child {
+    margin-top: auto;
+  }
+
+  .has-deck .row h3 {
+    font-size: clamp(2.125rem, 1.6rem + 1.9vw, 3.125rem);
+    line-height: 1.02;
+  }
+
+  .has-deck .dates {
+    font-weight: 500;
+  }
+
+  .has-deck .role {
+    margin: 0;
+  }
+
+  .has-deck .row[data-depth="1"] {
+    translate: 0.625rem 0.875rem;
+    rotate: 1.4deg;
+  }
+
+  .has-deck .row[data-depth="2"] {
+    translate: -0.5rem 1.5rem;
+    rotate: -1.3deg;
+  }
+
+  .has-deck .row[data-depth="3"] {
+    translate: 0.375rem 2rem;
+    rotate: 0.7deg;
+  }
+
+  .has-deck .row.dragging {
+    cursor: grabbing;
+    transition: none;
+  }
+
+  .has-deck .row.leaving {
+    z-index: 99 !important;
+    translate: calc(var(--direction) * 125%) 1.5rem;
+    rotate: calc(var(--direction) * 13deg);
+  }
+
+  .has-deck .row.rising {
+    translate: -112% 1.25rem;
+    rotate: -10deg;
+  }
+
+  .has-deck .row.landed {
+    animation: slip 0.22s steps(1) 0.3s;
+  }
+
+  .has-deck .deck-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 0.875rem;
+  }
+
+  .deck-button {
+    min-height: 2.75rem;
+    padding: 0.5rem 1.25rem;
+    border: var(--rule);
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  /* Touch screens keep :hover after a tap, so only use it where there's a pointer. */
+  @media (hover: hover) {
+    .deck-button:hover {
+      background: var(--ink);
+      color: var(--light);
+    }
+
+    .deck-index button:hover {
+      color: var(--red);
+    }
+  }
+
+  .has-deck .deck-index {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border-bottom: var(--rule);
+    list-style: none;
+  }
+
+  .deck-index li {
+    border-top: var(--rule);
+  }
+
+  .deck-index button {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.6875rem 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .deck-index span {
+    flex: 0 0 8rem;
+  }
+
+  .deck-index strong {
+    min-width: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .deck-index [aria-current] {
+    color: var(--red);
+  }
+}
+
+@media screen and (width >= 64rem) {
+  .has-deck {
+    grid-template: auto 1fr auto / minmax(0, 1fr) minmax(0, 1.45fr);
+    gap: 2rem 6rem;
+  }
+
+  .has-deck .rows {
+    grid-area: 1 / 2 / 3;
+    max-width: none;
+    margin-right: 1.5rem;
+  }
+
+  .has-deck .row {
+    min-height: 24.375rem;
+    padding: 2.875rem 3.25rem 2.625rem;
+  }
+
+  .has-deck .deck-controls {
+    grid-area: 3 / 2;
+  }
+
+  .has-deck .deck-index {
+    grid-area: 2 / 1 / 4;
+    align-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .has-deck .row {
+    transition: none;
+  }
+
+  .has-deck .row.landed {
+    animation: none;
+  }
+}
+
+@keyframes slip {
+  0% {
+    transform: translateX(-9px) skewX(1deg);
+  }
+
+  30% {
+    transform: translateX(6px) skewX(-1.5deg);
+  }
+
+  65% {
+    transform: translateX(-3px);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
 /* Works well with others */
 
 .trio {
