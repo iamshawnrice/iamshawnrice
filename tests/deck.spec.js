@@ -177,6 +177,8 @@ test("changes cards instantly with reduced motion", async ({ page }) => {
 
 test("shows every job when printed", async ({ page }) => {
   await open(page);
+  // The cards slide into the stack at load, and Firefox finishes that even in print.
+  await page.evaluate(() => Promise.allSettled(document.getAnimations().map(({ finished }) => finished)));
   await page.emulateMedia({ media: "print" });
   const boxes = await cards(page).evaluateAll((items) => items.map((item) => item.getBoundingClientRect().toJSON()));
   boxes.slice(1).forEach((box, i) => expect(box.top).toBeGreaterThanOrEqual(boxes[i].bottom - 1));
