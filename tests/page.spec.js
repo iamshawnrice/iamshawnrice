@@ -1,5 +1,7 @@
 // These tests check structure and behavior, never wording, so that rewriting
 // a sentence or adding a job doesn't break them. See ADR 0001.
+import { readdir, readFile } from "node:fs/promises";
+import { gzipSync } from "node:zlib";
 import { expect, test } from "@playwright/test";
 
 const widths = [320, 390, 768, 1024, 1360, 1920];
@@ -42,6 +44,16 @@ for (const width of widths) {
       expect(sideways).toBeLessThanOrEqual(0);
     });
   }
+}
+
+for (const [width, height] of [[375, 667], [390, 844], [768, 1024], [1280, 720], [1920, 1080]]) {
+  test(`fills a ${width}x${height} screen with the header and hero`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    const end = await page.locator(".hero").evaluate((hero) => hero.getBoundingClientRect().bottom);
+    expect(Math.abs(end - height)).toBeLessThanOrEqual(1);
+  });
 }
 
 test("shows all of its text with JavaScript off", async ({ browser }) => {
@@ -93,4 +105,13 @@ test("downloads less than 200 KB on a first visit", async ({ page }) => {
 
   expect(bytes).toBeGreaterThan(0);
   expect(bytes).toBeLessThan(200 * 1024);
+});
+
+test("keeps all of its JavaScript under 10 KB compressed", async () => {
+  const folder = new URL("../public/js/", import.meta.url);
+  const files = await Promise.all((await readdir(folder)).map((name) => readFile(new URL(name, folder))));
+  const bytes = files.reduce((total, file) => total + gzipSync(file, { level: 9 }).length, 0);
+
+  expect(bytes).toBeGreaterThan(0);
+  expect(bytes).toBeLessThan(10_000);
 });

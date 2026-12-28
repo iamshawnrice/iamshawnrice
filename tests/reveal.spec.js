@@ -58,6 +58,12 @@ test("animates each entry once, the first time it scrolls into view", async ({ p
 
 test("doesn't animate entries already on screen at load", async ({ page }) => {
   await page.setViewportSize({ width: 1360, height: 6000 });
+  // The hero fills any screen, which would push the entries off this one.
+  await page.addInitScript(() => {
+    document.addEventListener("DOMContentLoaded", () => {
+      document.head.append(Object.assign(document.createElement("style"), { textContent: ".hero { min-height: 0 !important; }" }));
+    });
+  });
   await open(page);
   await page.waitForTimeout(300);
   expect(await draws(page)).toEqual([]);

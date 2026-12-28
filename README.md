@@ -25,6 +25,7 @@ Then open http://localhost:3000. To test on a phone, connect it to the same netw
 - **Words, links and dates:** `public/index.html`
 - **Colors, type and spacing:** the custom properties at the top of `public/css/site.css`
 - **The worn texture:** the custom properties at the top of `public/css/texture.css`
+- **The cities between sections:** `data-city` on each `.break` in `public/index.html` picks one, `public/css/texture.css` has its colors, and `public/js/city.js` draws it
 - **Images:** `public/images`. Resize and compress them before you commit, because nothing does it for you.
 
 Content changes only need a pull request. [ADR 0001](docs/adrs/0001-rebuild-portfolio-site.md) lists the changes that need a new decision record first.

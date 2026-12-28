@@ -14,6 +14,7 @@
 
   --page: 85rem;
   --gutter: clamp(1.25rem, 8px + 4.1vw, 4rem);
+  --header: 7.25rem; /* the usual height of the site header */
   --section: clamp(3.75rem, 2.85rem + 3.7vw, 6rem);
   --rule: 2px solid var(--ink);
   --rule-heavy: 6px solid var(--ink);
@@ -128,8 +129,21 @@ a:hover {
   overflow: hidden;
 }
 
-.section + .section:not(.quote, .contact, .work) {
-  border-top: var(--rule-heavy);
+/* A window between sections, onto a city that texture.js draws. */
+.break {
+  position: relative;
+  height: 300px;
+  background: #cdbfae;
+
+  /* Unlike overflow, this also clips the fixed picture inside. */
+  clip-path: inset(0);
+}
+
+@media (scripting: none) {
+  .break {
+    height: 0;
+    border-top: var(--rule-heavy);
+  }
 }
 
 .inner {
@@ -183,8 +197,19 @@ a:hover {
   font-weight: 500;
 }
 
+/* Fills the first screen together with the header, or more if its text needs it. The
+   small viewport height leaves room for a phone's address bar. */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  min-height: calc(100vh - var(--header));
+  min-height: calc(100svh - var(--header));
+}
+
 .hero .inner {
-  padding-block: 2.25rem 3rem;
+  width: 100%;
+  padding-block: clamp(1rem, 4vh, 2.25rem) clamp(1.5rem, 5vh, 3rem);
   text-align: center;
 }
 
@@ -819,6 +844,10 @@ a:hover {
 }
 
 @media (width >= 40rem) {
+  :root {
+    --header: 4.3125rem;
+  }
+
   .site-nav {
     flex: 0 1 auto;
     gap: 0.25rem 1.875rem;
@@ -829,7 +858,9 @@ a:hover {
     padding-block: clamp(2.5rem, 4vw, 3.25rem) 4rem;
   }
 
+  /* On a short screen, the sign shrinks to leave room for the words around it. */
   .sign {
+    max-width: clamp(24rem, (100vh - 31.5rem) * 3.5, 70rem);
     margin: 3.25rem auto 0;
   }
 
@@ -878,6 +909,15 @@ a:hover {
 }
 
 @media print {
+  .hero {
+    min-height: 0;
+  }
+
+  .break {
+    height: 0;
+    border-top: var(--rule-heavy);
+  }
+
   .site-nav,
   .skip {
     display: none;
