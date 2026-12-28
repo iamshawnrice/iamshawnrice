@@ -1,38 +1,19 @@
-// Draws the worn enamel behind each section, the cards and the Email button. Its
-// colors and scale are custom properties in texture.css. The pattern depends only on
-// an area's position in the page and its size, so it's the same on every visit.
-// Without this script, those areas keep their plain color.
+// Draws the worn enamel behind each section, the cards and the Email button, and
+// the city.js pictures in the breaks between sections. Their colors and scale are
+// custom properties in texture.css. Each drawing depends only on its area's position
+// in the page and its size, so it's the same on every visit.
+// Without it, those areas keep their plain color.
+
+import { ditherAt, paintCity, paintFence, randomFrom, smooth } from "./city.js";
 
 const SLICE = 8; // milliseconds of drawing before the page gets a turn
 const GLITCH_SPACING = 190; // average pixels between glitch lines
-// An ordered dither, which gives the wear its pixelated edges.
-const DITHER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((step) => step / 16);
 
 const near = new Set();
 const waiting = new Set();
 let drawing = false;
 
 const pause = () => new Promise((resolve) => setTimeout(resolve));
-const ease = (t) => t * t * (3 - 2 * t);
-
-// Returns a repeatable number from 0 to 1 for each pair of whole numbers.
-function randomFrom(seed) {
-  return (x, y) => {
-    let n = (Math.imul(x, 374761393) + Math.imul(y, 668265263) + seed * 1274126177) | 0;
-    n = Math.imul(n ^ (n >>> 13), 1274126177);
-    return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
-  };
-}
-
-function smooth(random, x, y) {
-  const left = Math.floor(x);
-  const top = Math.floor(y);
-  const across = ease(x - left);
-  const down = ease(y - top);
-  const upper = random(left, top) * (1 - across) + random(left + 1, top) * across;
-  const lower = random(left, top + 1) * (1 - across) + random(left + 1, top + 1) * across;
-  return upper * (1 - down) + lower * down;
-}
 
 // Glitch lines slip a few rows sideways, and leave short dashes in the margin.
 function glitch(random, width, height, count) {
@@ -72,26 +53,20 @@ function wearAt(random, x, y, slip, fromSide, fromEnd, wear) {
   const edge = Math.exp(-Math.min(fromSide, fromEnd) / (14 * wear));
   const corner = Math.exp(-Math.hypot(fromSide, fromEnd) / (70 * wear));
   const amount = (noise - 0.5) * 1.5 + edge * 0.36 + corner * 0.62;
-  const dither = DITHER[(y & 3) * 4 + (x & 3)];
+  const dither = ditherAt(x, y);
   if (edge + corner > 0.6 && amount > 0.72 + dither * 0.45) return 3;
   if (edge + corner > 0.35 && amount > 0.42 + dither * 0.45) return 2;
   return amount > 0.14 + dither * 0.5 ? 1 : 0;
 }
 
-async function draw(canvas, seed) {
-  const style = getComputedStyle(canvas);
-  const cell = Number(style.getPropertyValue("--cell"));
+// Stops whenever its slice is used up, so the page can get a turn.
+function* paintWear({ canvas, cell, seed, style, tall }) {
+  const { height, width } = canvas;
   const wear = Number(style.getPropertyValue("--wear"));
-  const width = Math.ceil(canvas.clientWidth / cell);
-  const height = Math.ceil(canvas.clientHeight / cell);
-  if (!width || !height || (canvas.width === width && canvas.height === height)) return;
-
-  // Work on a copy, so the old texture stays up until the new one is finished.
-  const copy = Object.assign(document.createElement("canvas"), { width, height });
-  const context = copy.getContext("2d");
+  const context = canvas.getContext("2d");
   const colors = ["", "--worn-1", "--worn-2", "--worn-3"].map((name) => name && style.getPropertyValue(name));
-  const random = randomFrom(seed + 3);
-  const { slips, dashes } = glitch(random, width, height, Math.round(canvas.clientHeight / GLITCH_SPACING));
+  const random = randomFrom(seed);
+  const { slips, dashes } = glitch(random, width, height, Math.round(tall / GLITCH_SPACING));
 
   let started = performance.now();
   for (let y = 0; y < height; y += 1) {
@@ -112,15 +87,32 @@ async function draw(canvas, seed) {
     }
 
     if (performance.now() - started > SLICE) {
-      await pause();
-      // It was resized or scrolled away, so this copy is no use.
-      if (waiting.has(canvas) || !near.has(canvas)) return;
+      yield;
       started = performance.now();
     }
   }
   for (const { x, y, length, color } of dashes) {
     context.fillStyle = style.getPropertyValue(color);
     context.fillRect(x, y, length, 1);
+  }
+}
+
+async function draw(canvas) {
+  const style = getComputedStyle(canvas);
+  const cell = Number(style.getPropertyValue("--cell"));
+  const width = Math.ceil(canvas.clientWidth / cell);
+  const height = Math.ceil(canvas.clientHeight / cell);
+  if (!width || !height || (canvas.width === width && canvas.height === height)) return;
+
+  // Work on a copy, so the old drawing stays up until the new one is finished.
+  const copy = Object.assign(document.createElement("canvas"), { width, height });
+  const { city } = canvas.parentElement.dataset;
+  const paint = { city: paintCity, fence: paintFence, texture: paintWear }[canvas.className];
+  const steps = paint({ canvas: copy, cell, city, seed: canvases.indexOf(canvas) + 3, style, tall: canvas.clientHeight });
+  while (!steps.next().done) {
+    await pause();
+    // It was resized or scrolled away.
+    if (waiting.has(canvas) || !near.has(canvas)) return;
   }
 
   canvas.width = width;
@@ -134,7 +126,7 @@ async function drawWaiting() {
   // A canvas that is added again while this runs gets another turn.
   for (const canvas of waiting) {
     waiting.delete(canvas);
-    await draw(canvas, canvases.indexOf(canvas));
+    await draw(canvas);
     await pause();
   }
   drawing = false;
@@ -146,12 +138,12 @@ function request(canvas) {
   drawWaiting();
 }
 
-function addCanvas(area) {
-  const canvas = Object.assign(document.createElement("canvas"), { className: "texture", width: 0, height: 0 });
+function addCanvas(area, className) {
+  const canvas = Object.assign(document.createElement("canvas"), { className, width: 0, height: 0 });
   canvas.setAttribute("aria-hidden", "true");
   // Never first or last, because site.css styles the first and last parts of a card.
   area.insertBefore(canvas, area.lastElementChild);
-  return canvas;
+  canvases.push(canvas);
 }
 
 const canvases = [];
@@ -168,9 +160,11 @@ function start() {
   const sightings = new IntersectionObserver(
     (changes) => {
       for (const { isIntersecting, target } of changes) {
-        if (isIntersecting) near.add(target);
-        else near.delete(target);
-        request(target);
+        for (const canvas of target.querySelectorAll(":scope > canvas")) {
+          if (isIntersecting) near.add(canvas);
+          else near.delete(canvas);
+          request(canvas);
+        }
       }
     },
     // One screen ahead, so it's drawn before it scrolls into view.
@@ -178,10 +172,14 @@ function start() {
   );
 
   reachUp();
-  canvases.push(...[...document.querySelectorAll(".section, .has-deck .row, .button")].map(addCanvas));
+  const add = (areas, className) => document.querySelectorAll(areas).forEach((area) => addCanvas(area, className));
+  add(".section, .has-deck .row, .button", "texture");
+  add(".break", "city");
+  add(".break", "fence");
   for (const canvas of canvases) {
     sizes.observe(canvas);
-    sightings.observe(canvas);
+    // A city's canvas always fills the screen, so watch its area.
+    sightings.observe(canvas.parentElement);
   }
 }
 

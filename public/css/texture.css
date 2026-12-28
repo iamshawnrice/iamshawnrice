@@ -96,7 +96,149 @@
   }
 }
 
+/* The breaks between sections. data-city picks a city from city.js. Each one has its
+   own colors, and the fence in front is the same. */
+
+.break {
+  --paint-1: #f0efe6;
+  --paint-2: #c6cbc8;
+  --paint-3: #858d8d;
+  --rust-1: #b5673a;
+  --rust-2: #8a4526;
+  --rust-3: #552a1c;
+}
+
+[data-city="brooklyn"] {
+  --sky-1: #a9c8d2;
+  --sky-2: #f1e6d2;
+  --cloud: #f8f2e4;
+  --stone: #b59c84;
+  --wall-1: #a65f4e;
+  --wall-2: #8f5546;
+  --wall-3: #b9705a;
+  --wall-4: #7d4f43;
+  --wall-5: #c08a6c;
+  --trim: #e0c8a4;
+  --shade: #744237;
+  --roof: #6b5a50;
+  --tank: #a67b58;
+  --glass: #4f646c;
+  --lit: #f2cd7e;
+  --iron: #4a4848;
+  --awning: #ae1f28;
+  --car: #5f8a86;
+  --brick: #7f7a6e;
+  --coping: #b9b19d;
+}
+
+[data-city="anchorage"] {
+  --sky-1: #14243f;
+  --sky-2: #3f6a80;
+  --cloud: #55b98c;
+  --far: #3b5268;
+  --snow: #dce9ee;
+  --snow-dark: #8fa9bd;
+  --wall-1: #54667a;
+  --wall-2: #65707c;
+  --wall-3: #7b6a66;
+  --wall-4: #475a70;
+  --wall-5: #6d7f8b;
+  --trim: #93a3ae;
+  --shade: #334358;
+  --glass: #26364b;
+  --lit: #f5cb72;
+  --leaf: #1f4743;
+  --awning: #b8413c;
+  --car: #5b7d96;
+  --brick: #4a4f5c;
+  --coping: #cfdde3;
+}
+
+[data-city="orlando"] {
+  --sky-1: #e58a78;
+  --sky-2: #fbd9a0;
+  --cloud: #f6b49a;
+  --wall-1: #8f7d9b;
+  --wall-2: #c98878;
+  --wall-3: #6f8f9e;
+  --wall-4: #dba98a;
+  --wall-5: #a3728a;
+  --trim: #fbeccb;
+  --shade: #7a5470;
+  --roof: #3f7f7c;
+  --water: #866f93;
+  --glass: #4d5c78;
+  --shine: #f2b896;
+  --lit: #ffe59a;
+  --trunk: #8a5f4c;
+  --leaf: #3f7a5c;
+  --leaf-dark: #2b5a4b;
+  --awning: #c2353a;
+  --car: #4f9a9c;
+  --brick: #b0705a;
+  --coping: #ecc9a4;
+}
+
+[data-city="charleston"] {
+  --sky-1: #9cc7d6;
+  --sky-2: #f7ecd9;
+  --cloud: #fdf7ea;
+  --wall-1: #eda99b;
+  --wall-2: #f2d58c;
+  --wall-3: #9fcbb5;
+  --wall-4: #a9c4dd;
+  --wall-5: #e8bcc6;
+  --trim: #fbf3e2;
+  --shade: #b08a80;
+  --roof: #7a6a68;
+  --glass: #5d7681;
+  --lit: #f8d98d;
+  --iron: #3c4242;
+  --trunk: #9a7a5e;
+  --leaf: #5b8f62;
+  --leaf-dark: #35594c;
+  --awning: #b2484a;
+  --car: #6f98a8;
+  --brick: #a4644f;
+  --coping: #dcc3a8;
+}
+
+/* The city is as big as the screen and fixed to it, so scrolling moves the window
+   over it. The large viewport height stays put when a phone's address bar hides. */
+.city {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+/* The fence is nearer, so it moves with the page. */
+.fence {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .city {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
 @media print {
+  .city,
+  .fence,
   .texture {
     display: none;
   }
