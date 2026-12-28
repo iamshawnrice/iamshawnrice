@@ -132,7 +132,7 @@ const cities = {
         for (let y = 0; y < 6; y += 1) box(tank - 1 + y, roof - 26 - y, 15 - y * 2, 1, "roof");
       }
       const ladder = x + ((w - 27) >> 1);
-      drawBuilding(art, x, w, roof, street, pick, wall, { size: [7, 11], gap: 13, storey: 23, lit: 0.18 }, (y, floor) => {
+      drawBuilding(art, x, w, roof, street, pick, wall, { size: [7, 11], gap: 13, storey: 23, lit: 0.4 }, (y, floor) => {
         drawRailing(art, ladder, y + 7, 27);
         for (let step = 0; step < 16; step += 1) box(ladder + (floor % 2 ? 21 - step : 4 + step), y + 14 + step, 2, 1, "iron");
       });
@@ -140,7 +140,7 @@ const cities = {
     });
   },
 
-  // Downtown under the Chugach Mountains, with snow, spruces and northern lights.
+  // Downtown under the Chugach Mountains, with snow and spruces.
   anchorage(art, random, top, street) {
     const { box, width } = art;
     const ridge = (x) => Math.floor(top - 34 + smooth(random, x / 34, 1) * 56 + smooth(random, x / 9, 2) * 16);

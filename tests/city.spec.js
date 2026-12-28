@@ -93,11 +93,15 @@ for (const size of [{ width: 390, height: 844 }, { width: 1360, height: 900 }]) 
   });
 }
 
-test("keeps the city still while its window and fence scroll past", async ({ page }) => {
+test("moves the city far less than its window and fence", async ({ page }) => {
   await open(page);
   await show(page, 0);
   const tops = () =>
-    page.evaluate(() => [".break", ".fence", ".city"].map((name) => document.querySelector(name).getBoundingClientRect().top));
+    page.evaluate(async () => {
+      // The drift catches up with the scroll when the next frame is drawn.
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      return [".break", ".fence", ".city"].map((name) => document.querySelector(name).getBoundingClientRect().top);
+    });
   const [windowBefore, fenceBefore, cityBefore] = await tops();
   await page.evaluate(() => window.scrollBy(0, 100));
   const [windowAfter, fenceAfter, cityAfter] = await tops();
@@ -105,8 +109,31 @@ test("keeps the city still while its window and fence scroll past", async ({ pag
   expect(windowAfter).toBeCloseTo(windowBefore - 100, 0);
   expect(fenceBefore).toBeCloseTo(windowBefore, 0);
   expect(fenceAfter).toBeCloseTo(windowAfter, 0);
-  expect(cityBefore).toBe(0);
-  expect(cityAfter).toBe(0);
+  const drifts = await page.evaluate(() => CSS.supports("animation-timeline: view()"));
+  const drift = cityBefore - cityAfter;
+  if (drifts) expect(drift).toBeGreaterThan(5);
+  else expect(drift).toBe(0);
+  expect(drift).toBeLessThan(25);
+});
+
+test("fills its window with the city all the way up the screen", async ({ page }) => {
+  await open(page);
+  await show(page, 0);
+  const gaps = await page.evaluate(async () => {
+    const [area, city] = [".break", ".city"].map((name) => document.querySelector(name));
+    const start = area.getBoundingClientRect().top + scrollY - innerHeight;
+    const found = [];
+    for (let step = 0; step <= 20; step += 1) {
+      scrollTo(0, start + (step / 20) * (innerHeight + area.offsetHeight));
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const [hole, picture] = [area, city].map((element) => element.getBoundingClientRect());
+      const top = Math.max(0, hole.top);
+      const bottom = Math.min(innerHeight, hole.bottom);
+      if (top < bottom && (picture.top > top + 1 || picture.bottom < bottom - 1)) found.push(step);
+    }
+    return found;
+  });
+  expect(gaps).toEqual([]);
 });
 
 test("scrolls the city with the page with reduced motion", async ({ page }) => {
