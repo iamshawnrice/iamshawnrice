@@ -132,11 +132,17 @@ a:hover {
 /* A window between sections, onto a city that texture.js draws. */
 .break {
   position: relative;
-  height: 300px;
+  height: 150px;
   background: #cdbfae;
 
   /* Unlike overflow, this also clips the fixed picture inside. */
   clip-path: inset(0);
+}
+
+@media (width >= 40rem) {
+  .break {
+    height: 300px;
+  }
 }
 
 @media (scripting: none) {
