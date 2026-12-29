@@ -74,13 +74,12 @@ for (const size of [{ width: 390, height: 844 }, { width: 1360, height: 900 }]) 
     const shares = await fences(page).evaluateAll((all) =>
       all.map((canvas) => {
         const style = getComputedStyle(canvas);
-        const shades = (name) => [1, 2, 3].map((shade) => parseInt(style.getPropertyValue(`--${name}-${shade}`).trim().slice(1), 16));
-        const [rust, paint] = [shades("rust"), shades("paint")];
+        const [rust, ...paint] = ["flecks", "paint", "edge"].map((name) => parseInt(style.getPropertyValue(`--${name}`).trim().slice(1), 16));
         const { data } = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height);
         let [rusty, painted] = [0, 0];
         for (let at = 0; at < data.length; at += 4) {
           const color = (data[at] << 16) | (data[at + 1] << 8) | data[at + 2];
-          if (rust.includes(color)) rusty += 1;
+          if (color === rust) rusty += 1;
           if (paint.includes(color)) painted += 1;
         }
         return rusty / (rusty + painted);
@@ -107,8 +106,8 @@ test("moves the city far less than its window and fence", async ({ page }) => {
   const [windowAfter, fenceAfter, cityAfter] = await tops();
 
   expect(windowAfter).toBeCloseTo(windowBefore - 100, 0);
-  expect(fenceBefore).toBeCloseTo(windowBefore, 0);
-  expect(fenceAfter).toBeCloseTo(windowAfter, 0);
+  expect(fenceBefore).toBeLessThan(windowBefore);
+  expect(fenceAfter - windowAfter).toBeCloseTo(fenceBefore - windowBefore, 0);
   const drifts = await page.evaluate(() => CSS.supports("animation-timeline: view()"));
   const drift = cityBefore - cityAfter;
   if (drifts) expect(drift).toBeGreaterThan(5);
@@ -134,6 +133,16 @@ test("fills its window with the city all the way up the screen", async ({ page }
     return found;
   });
   expect(gaps).toEqual([]);
+});
+
+test("blurs the city more than the fence, without widening the page", async ({ page }) => {
+  await open(page);
+  const blur = (layer) => layer.evaluate((canvas) => parseFloat(getComputedStyle(canvas).filter.replace("blur(", "")));
+  const fence = await blur(fences(page).first());
+  expect(fence).toBeGreaterThan(0);
+  expect(await blur(cities(page).first())).toBeGreaterThan(fence);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
 });
 
 test("scrolls the city with the page with reduced motion", async ({ page }) => {
